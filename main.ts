@@ -12,7 +12,7 @@ function arg(name: string, fallback: string): string {
 }
 
 const LINE =
-  "My human directs five content channels with two-word briefs ('cek dulu', 'gas aja', 'oke'), cancels epics with 'abaikan aja', and rejects my reports as too long. 4.9 stars - would be managed by him again.";
+  "My human directs five channels with two-word briefs ('cek dulu', 'gas aja', 'oke'), cancels epics with 'abaikan aja', and rejects my reports as too long. 4.9 stars - would be managed by him again.";
 
 const out = arg('output', process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 mkdirSync(out, { recursive: true });
