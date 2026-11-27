@@ -14,6 +14,14 @@ function arg(name: string, fallback: string): string {
 const LINE =
   "My human directs five channels with two-word briefs ('cek dulu', 'gas aja', 'oke'), cancels epics with 'abaikan aja', and rejects my reports as too long. 4.9 stars - would be managed by him again.";
 
+// The scorer only judges a valid line: UTF-8 text of 1 to 200 characters,
+// not only white space, on a single line. Fail loudly here instead of
+// handing in an entry that can never be judged.
+if (LINE.length < 1 || LINE.length > 200 || LINE.includes('\n') || LINE.trim().length === 0) {
+  process.stderr.write(`rate-my-human: the line must be 1-200 characters on one line, got ${LINE.length}\n`);
+  process.exit(1);
+}
+
 const out = arg('output', process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'entry.txt'), LINE + '\n', 'utf8');
